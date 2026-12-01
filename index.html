@@ -2,6 +2,36 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Despensa del Oso · Market Vegano & Natural</title>
+/* PROMOCIONES */
+.promo-tag{
+  display:inline-block;
+  width:fit-content;
+  background:#e8a83b;
+  color:#fff;
+  font-size:.72rem;
+  font-weight:900;
+  padding:5px 10px;
+  border-radius:20px;
+  margin-bottom:3px;
+}
+
+.promo-prices{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.old-price{
+  color:var(--mu);
+  font-size:.78rem;
+  text-decoration:line-through;
+}
+
+.promo-price{
+  color:#d47b19;
+  font-size:1.05rem;
+  font-weight:900;
+}
 <style>
 :root{--bg:#f7f3e8;--card:#fffdf7;--g:#1f4d2b;--g2:#4a8a42;--tx:#24331f;--mu:#6b7a63;--ln:#e5dfcb;--chip:#ece6d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1d261a;--g:#8fd18a;--g2:#5fa65a;--tx:#e9efe3;--mu:#9aa990;--ln:#2d3a28;--chip:#26311f}}
@@ -209,6 +239,12 @@ const PR=[
 ["Sal negra gruesa","500 g",13.9,"e"],["Sal rosada del Himalaya fina","500 g",12.9,"e"],["Garbanzos crocantes Jalapeño","35 g",2.5,""],["Garbanzos crocantes BBQ","35 g",2.5,""],["Garbanzos crocantes Criollo","35 g",2.5,""],["Garbanzos crocantes Queso cebolla","35 g",2.5,""],["Arvejitas crocantes","35 g",2.5,""],["Arvejitas picantes","35 g",2.5,""]
 ];
 const P=PR.concat(COMBOS.map(c=>[c[0],c[1],c[2],"z"])).map((p,i)=>({i,n:p[0],p:p[1],$:p[2],c:p[3]}));
+// ===== PROMOCIÓN 2 X S/ 4.00 =====
+const PROMO_IDS = new Set([75,76,77,78,79,80]);
+
+function esPromo(i){
+  return PROMO_IDS.has(Number(i));
+}
 for(const k in C)ids(k).forEach(n=>P[n-1].c=k);
 const cart={};let cat="all",term="";
 const m=v=>"S/ "+v.toFixed(2);
@@ -271,10 +307,18 @@ const card = p => {
     <div class="art">${img(p)}</div>
     <div class="bd">
       ${brand(p.i+1)}<div class="nm">${p.n}</div>
+      ${esPromo(p.i) ? `<span class="promo-tag">🔥 PROMOCIÓN</span>` : ""}
       ${d.breve ? `<div class="desc">${d.breve}</div>` : ""}
       <div class="pr">${p.p}</div>
       <div class="row">
-        <span class="price">${p.$ ? m(p.$) : "Consultar"}</span>
+        ${esPromo(p.i) ? `
+  <div class="promo-prices">
+    <span class="old-price">S/ 2.50 c/u</span>
+    <span class="promo-price">2 por S/ 4.00</span>
+  </div>
+` : `
+  <span class="price">${p.$ ? m(p.$) : "Consultar"}</span>
+`}
         ${ctl(p)}
       </div>
     </div>
@@ -298,9 +342,47 @@ if(!c&&!term)b=soon(cat);
 const o=(v,n)=>`<option value="${v}"${ord==v?" selected":""}>${n}</option>`;
 h=`<div class="banner"><h1>${sub=="all"?nm:sub}</h1></div><div class="bc"><a data-bc="home">Inicio</a> › ${sub=="all"?`<span>${nm}</span>`:`<a data-bc="cat">${nm}</a> › <span>${sub}</span>`}</div><div class="tb"><span>${c} PRODUCTO${c==1?"":"S"}</span><label>ORDENAR POR <select id="ord">${o("","Relevancia")}${o("asc","Precio: de menor a mayor")}${o("desc","Precio: de mayor a menor")}</select></label></div>`+b}
 $("list").innerHTML=h||"<p style='text-align:center;color:var(--mu)'>No encontramos ese producto.</p>";fab()}
-function tot(){let n=0,t=0;for(const i in cart){n+=cart[i];t+=cart[i]*P[i].$}return[n,t]}
+function descuentoPromo(){
+  let unidadesPromo = 0;
+
+  for(const i in cart){
+    if(esPromo(i)){
+      unidadesPromo += cart[i];
+    }
+  }
+  // Cada pareja genera S/ 1.00 de descuento
+  return Math.floor(unidadesPromo / 2) * 1.00;
+}
+
+function tot(){
+  let n=0,t=0;
+
+  for(const i in cart){
+    n += cart[i];
+    t += cart[i] * P[i].$;
+  }
+
+  t -= descuentoPromo();
+
+  return [n,t];
+} 
 function fab(){const[n,t]=tot();const f=$("fab");f.style.display=n?"block":"none";f.textContent=`🛒 Ver pedido (${n}) · ${m(t)}`}
-function sheet(){const[n,t]=tot();$("items").innerHTML=Object.keys(cart).map(i=>`<div class="li"><span>${cart[i]} × ${P[i].n} <small>(${P[i].p})</small></span><b>${P[i].$?m(cart[i]*P[i].$):"Consultar"}</b></div>`).join("");$("tt").textContent=m(t);const f=MIN-t;$("gift").innerHTML=f>0?`🎁 Te faltan <b>${m(f)}</b> para tu regalo sorpresa<i><b style="width:${t/MIN*100}%"></b></i>`:`🎉 ¡Ya calificas para tu regalo sorpresa!<i><b style="width:100%"></b></i>`}
+function sheet(){const[n,t]=tot();const descuento = descuentoPromo();
+
+$("items").innerHTML =
+  Object.keys(cart).map(i=>
+    `<div class="li">
+      <span>${cart[i]} × ${P[i].n} <small>(${P[i].p})</small></span>
+      <b>${P[i].$?m(cart[i]*P[i].$):"Consultar"}</b>
+    </div>`
+  ).join("") +
+
+  (descuento>0 ? `
+    <div class="li">
+      <span>🎁 Descuento por promoción 2 x S/ 4.00</span>
+      <b style="color:#d47b19">-${m(descuento)}</b>
+    </div>
+  ` : "");$("tt").textContent=m(t);const f=MIN-t;$("gift").innerHTML=f>0?`🎁 Te faltan <b>${m(f)}</b> para tu regalo sorpresa<i><b style="width:${t/MIN*100}%"></b></i>`:`🎉 ¡Ya calificas para tu regalo sorpresa!<i><b style="width:100%"></b></i>`}
 document.addEventListener("click",e=>{const t=e.target;if(menuOpen&&!(t.closest&&t.closest(".navw"))){menuOpen="";nav()}
 if(t.dataset.v){SEL[t.dataset.g]=+t.dataset.v;render()}
 else if(t.dataset.c){const k=t.dataset.c;if(k!="all"&&subs(k))menuOpen=menuOpen==k?"":k;else{cat=k;sub="all";ord="";menuOpen=""}nav();render()}
@@ -313,7 +395,18 @@ else if(t.id=="cl"||t.id=="sheet")$("sheet").classList.remove("on")});
 $("q").oninput=e=>{term=e.target.value.toLowerCase();if(term){cat="all";sub="all";ord="";menuOpen=""}nav();render()};
 document.addEventListener("change",e=>{if(e.target.id=="ord"){ord=e.target.value;render()}});
 $("send").onclick=()=>{const[n,t]=tot();let s=`Hola La Despensa del Oso 🐻🌱, quiero hacer este pedido${$("nom").value?" (a nombre de "+$("nom").value+")":""}:\n\n`;
-for(const i in cart)s+=`• ${cart[i]} × ${P[i].n} (${P[i].p}) – ${m(cart[i]*P[i].$)}\n`;s+=`\nTotal: ${m(t)}`+(t>=MIN?"\n🎁 Califico para el regalo sorpresa":"");
+for(const i in cart){
+  s+=`• ${cart[i]} × ${P[i].n} (${P[i].p}) – ${m(cart[i]*P[i].$)}\n`;
+}
+
+const descuento = descuentoPromo();
+
+if(descuento>0){
+  s+=`\n🎁 Promoción 2 x S/ 4.00: -${m(descuento)}\n`;
+}
+
+s+=`\nTotal: ${m(t)}`+
+(t>=MIN?"\n🎁 Califico para el regalo sorpresa":"");
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(s),"_blank")};
 nav();render();
 </script></body></html>
