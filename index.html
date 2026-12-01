@@ -32,6 +32,19 @@
   font-size:1.05rem;
   font-weight:900;
 }
+/* ETIQUETA DE PROMOCIÓN */
+.promo-tag{
+  display:inline-block;
+  width:fit-content;
+  background:#f3e4bd;
+  color:#8a5a12;
+  font-size:.68rem;
+  font-weight:900;
+  padding:5px 9px;
+  border-radius:7px;
+  margin-top:2px;
+  margin-bottom:2px;
+}
 <style>
 :root{--bg:#f7f3e8;--card:#fffdf7;--g:#1f4d2b;--g2:#4a8a42;--tx:#24331f;--mu:#6b7a63;--ln:#e5dfcb;--chip:#ece6d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1d261a;--g:#8fd18a;--g2:#5fa65a;--tx:#e9efe3;--mu:#9aa990;--ln:#2d3a28;--chip:#26311f}}
@@ -226,7 +239,46 @@ const ids=k=>subs(k)?subs(k).flatMap(s=>s[1].flatMap(gid)):(C[k][2]||[]).flatMap
 // El buscador también encuentra por marca
 const txt=x=>(typeof x=="number"?P[x-1].n+P[x-1].p+(MARCAS[x]||""):x[0]+x.slice(1).map(v=>v[0]).join("")+P[x[1][1]-1].p+(MARCAS[x[1][1]]||"")).toLowerCase();
 const SEL={};
-const gcard=g=>{const k=g[1][1],s=SEL[k]||k,p=P[s-1];return `<div class="card"><div class="art">${img(p)}</div><div class="bd">${brand(s)}<div class="nm">${g[0]}</div><div class="var">${g.slice(1).map(v=>`<button class="${v[1]==s?"on":""}" data-g="${k}" data-v="${v[1]}">${v[0]}</button>`).join("")}</div><div class="pr">${p.p}</div><div class="row"><span class="price">${p.$?m(p.$):"Consultar"}</span>${ctl(p)}</div></div></div>`};
+const gcard = g => {
+  const k = g[1][1],
+        s = SEL[k] || k,
+        p = P[s-1];
+
+  return `
+    <div class="card">
+      <div class="art">${img(p)}</div>
+
+      <div class="bd">
+        ${brand(s)}
+
+        <div class="nm">${g[0]}</div>
+
+        <div class="var">
+          ${g.slice(1).map(v=>
+            `<button class="${v[1]==s?"on":""}"
+              data-g="${k}"
+              data-v="${v[1]}">${v[0]}</button>`
+          ).join("")}
+        </div>
+
+        ${esPromo(p.i) ? `
+          <span class="promo-tag">
+            🎁 2 UNIDADES POR S/ 4.00
+          </span>
+        ` : ""}
+
+        <div class="pr">${p.p}</div>
+
+        <div class="row">
+          <span class="price">
+            ${p.$ ? m(p.$) : "Consultar"}
+          </span>
+          ${ctl(p)}
+        </div>
+      </div>
+    </div>
+  `;
+};
 const PR=[
 ["Hamburguesa de carne","390 g",22,"a"],["Milanesa","400 g",22,"a"],["Hamburguesa de pollo","400 g",22,"a"],["Nuggets","500 g",30,"a"],["Albóndigas","500 g",30,"a"],["Salchichas veganas clásicas","500 g",22,"a"],["Salchichas veganas con finas hierbas","500 g",23,"a"],["Chorizo vegano","350 g",19.5,"a"],["Nuggets","300 g",20,"a"],["Albóndigas","300 g",20,"a"],
 ["Carne de arvejas tipo nuggets","500 g",34.5,"b"],["Carne de arvejas tipo molida","500 g",34.5,"b"],["Carne de arvejas tipo nuggets","250 g",19,"b"],["Carne de arvejas tipo nuggets","Caja 100 g",9.5,"b"],
@@ -298,7 +350,8 @@ const MARCAS = {
   68:"Golden Frut",
   69:"Calypso",
   70:"UNION",
-  71:"Linea Zero",72:"Linea Zero",73:"Linea Zero"
+  71:"Linea Zero",72:"Linea Zero",73:"Linea Zero",
+  76:"Evergreeen",77:"Evergreeen",78:"Evergreeen",79:"Evergreeen",80:"Evergreeen",81:"Evergreeen"
 };
 const brand = n => MARCAS[n] ? `<div class="brand">${MARCAS[n]}</div>` : "";
 const card = p => {
