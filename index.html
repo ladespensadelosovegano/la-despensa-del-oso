@@ -233,7 +233,7 @@ const gcard = g => {
 
         ${esPromo(p.i) ? `
           <span class="promo-tag">
-            🎁 2 UNIDADES POR S/ 4.00
+            🏷️ 2 UNIDADES POR S/ 4.00
           </span>
         ` : ""}
 
@@ -402,7 +402,7 @@ $("items").innerHTML =
 
   (descuento>0 ? `
     <div class="li">
-      <span>🎁 Descuento por promoción 2 x S/ 4.00</span>
+      <span>🏷️ Descuento por promoción 2 x S/ 4.00</span>
       <b style="color:#d47b19">-${m(descuento)}</b>
     </div>
   ` : "");$("tt").textContent=m(t);const f=MIN-t;$("gift").innerHTML=f>0?`🎁 Te faltan <b>${m(f)}</b> para tu regalo sorpresa<i><b style="width:${t/MIN*100}%"></b></i>`:`🎉 ¡Ya calificas para tu regalo sorpresa!<i><b style="width:100%"></b></i>`}
@@ -425,7 +425,7 @@ for(const i in cart){
 const descuento = descuentoPromo();
 
 if(descuento>0){
-  s+=`\n🎁 Promoción 2 x S/ 4.00: -${m(descuento)}\n`;
+  s+=`\n🏷️ Promoción 2 x S/ 4.00: -${m(descuento)}\n`;
 }
 
 s+=`\nTotal: ${m(t)}`+
