@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Despensa del Oso · Market Vegano & Natural</title>
+<style>
+/* PROMOCIÓN EVERGREEN */
+.promo-tag{
+  display:inline-block;
+  width:fit-content;
+  background:#f3e4bd;
+  color:#8a5a12;
+  font-size:.68rem;
+  font-weight:900;
+  padding:5px 9px;
+  border-radius:7px;
+  margin-top:2px;
+  margin-bottom:2px;
+}  
+:root{--bg:#f7f3e8;--card:#fffdf7;--g:#1f4d2b;--g2:#4a8a42;--tx:#24331f;--mu:#6b7a63;--ln:#e5dfcb;--chip:#ece6d2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1d261a;--g:#8fd18a;--g2:#5fa65a;--tx:#e9efe3;--mu:#9aa990;--ln:#2d3a28;--chip:#26311f}}
+:root[data-theme="dark"]{--bg:#141a12;--card:#1d261a;--g:#8fd18a;--g2:#5fa65a;--tx:#e9efe3;--mu:#9aa990;--ln:#2d3a28;--chip:#26311f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Nunito","Segoe UI",system-ui,sans-serif}
+header{text-align:center;padding:28px 16px 8px}
+header img{width:170px;max-width:55%;border-radius:50%}
+.hero{max-width:640px;margin:0 auto;padding:0 16px 12px;text-align:center}
+.hero h1{font-size:1.5rem;color:var(--g);margin:8px 0 4px}
+.hero p{margin:0;color:var(--mu)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.bar input{width:100%;max-width:520px;display:block;margin:0 auto 8px;padding:11px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:1rem}
+.chips{display:flex;gap:8px;overflow-x:auto;justify-content:flex-start;max-width:900px;margin:auto;padding-bottom:2px}
+.chip{flex:none;border:0;background:var(--chip);color:var(--tx);padding:8px 16px;border-radius:99px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--g);color:var(--bg)}
+main{max-width:1000px;margin:auto;padding:12px 14px 110px}
+h2{color:var(--g);margin:24px 4px 10px;font-size:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.art{height:84px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(135deg,#dcebd0,#c3dcb4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .art{background:linear-gradient(135deg,#2c3f27,#243420)}}
+.bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--mu);
+  margin-bottom:-3px;
+}
+.nm{font-weight:800;font-size:.95rem;line-height:1.25;text-transform:uppercase}
+.desc{
+font-size:.78rem;
+line-height:1.4;
+color:var(--mu);
+}
+.pr-extra{
+font-size:.75rem;
+line-height:1.4;
+color:var(--mu);
+margin-top:-3px;
+}
+.pr{color:var(--mu);font-size:.82rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.price{font-weight:900;color:var(--g);font-size:1.1rem}
+.add{border:0;background:var(--g);color:var(--bg);border-radius:99px;padding:8px 14px;font-weight:800;cursor:pointer}
+.qty{display:flex;align-items:center;gap:8px;font-weight:800}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:var(--chip);color:var(--tx);font-size:1.1rem;cursor:pointer}
+#fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--g);color:var(--bg);border:0;border-radius:99px;padding:14px 26px;font-weight:900;font-size:1rem;box-shadow:0 6px 20px #0004;cursor:pointer;display:none;z-index:9}
+#sheet{position:fixed;inset:0;background:#0007;display:none;z-index:20;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+.box{background:var(--card);width:100%;max-width:520px;max-height:85%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:.92rem}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:1.1rem;margin:14px 0}
+.box input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);margin-bottom:10px;font-size:1rem}
+.wa{width:100%;border:0;background:#25a244;color:#fff;font-weight:900;padding:14px;border-radius:99px;font-size:1rem;cursor:pointer}
+.x{float:right;border:0;background:none;color:var(--tx);font-size:1.4rem;cursor:pointer}
+footer{text-align:center;color:var(--mu);padding:20px 16px 40px;font-size:.85rem}
+.top{background:var(--g);color:var(--bg);text-align:center;font-weight:800;font-size:.85rem;padding:8px 12px}
+.art{aspect-ratio:1/1;height:auto;overflow:hidden}.art img{width:100%;height:100%;object-fit:contain;background:#fff}
+.gift{background:var(--chip);border-radius:14px;padding:10px 12px;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.gift i{display:block;height:7px;border-radius:9px;background:var(--ln);margin-top:7px;overflow:hidden}.gift i b{display:block;height:100%;background:var(--g2)}
+.soon{border:2px dashed var(--ln);border-radius:18px;padding:26px;text-align:center;color:var(--mu)}
+@media(min-width:700px){.chips{flex-wrap:wrap;justify-content:center}}
+h3{margin:16px 4px 8px;font-size:1rem;color:var(--g2)}.chips:empty{display:none}#subs{margin-top:8px}.chip.s{font-size:.82rem;padding:6px 13px;background:var(--card);border:1px solid var(--ln)}.chip.s.on{background:var(--g2);color:#fff}
+.var{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.var button{
+  flex:0 1 auto;
+  white-space:nowrap;
+  border:1px solid var(--ln);
+  background:var(--bg);
+  color:var(--tx);
+  border-radius:99px;
+  padding:6px 8px;
+  font-weight:700;
+  font-size:.82rem;
+  cursor:pointer;
+}
+.var button.on{
+  background:var(--g2);
+  color:#fff;
+  border-color:var(--g2);
+}
+.ft{background:#1f4d2b;color:#f7f3e8;margin-top:20px;padding:0;text-align:left}
+.ft-in{max-width:1000px;margin:auto;padding:32px 20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.ft-logo img{width:150px;border-radius:50%;display:block}
+.ft-logo p{margin:10px 0 0;font-size:.9rem;opacity:.9}
+.ft h4{margin:0 0 12px;letter-spacing:.08em;font-size:1rem}
+.soc{display:flex;gap:10px;margin-bottom:14px}
+.soc a{width:40px;height:40px;border-radius:50%;background:#f7f3e8;color:#1f4d2b;display:flex;align-items:center;justify-content:center}
+.soc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ft a.ln{display:block;color:#f7f3e8;text-decoration:none;margin:6px 0;word-break:break-word}
+.ft-b{background:#17391f;text-align:center;font-size:.8rem;padding:12px}
+@media(max-width:600px){.ft-in{grid-template-columns:1fr;text-align:center}.ft-logo img{margin:auto}.soc{justify-content:center}}
+.bar{position:static;border-bottom:0;padding:10px 12px 0}.bar input{margin-bottom:0}
+.navw{position:relative;padding:10px 12px;border-bottom:1px solid var(--ln)}
+#menu{display:none;position:absolute;left:12px;right:12px;top:100%;z-index:30;background:var(--card);border:1px solid var(--ln);border-radius:0 0 18px 18px;box-shadow:0 14px 30px #0003;padding:16px 20px;max-width:900px;margin:0 auto}
+#menu.on{display:block}
+.mt{font-weight:900;color:var(--g);margin-bottom:10px;text-transform:uppercase;font-size:.9rem}
+.ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 18px}
+.ml a{padding:8px 6px;cursor:pointer;color:var(--tx);font-size:.95rem;border-radius:8px}.ml a:hover{background:var(--chip)}
+.ml a.all{color:var(--g2);font-weight:800;text-decoration:underline}
+.banner{background:var(--g);color:var(--bg);border-radius:18px;padding:26px 22px;margin:8px 0 0}.banner h1{margin:0;font-size:1.7rem}
+.bc{color:var(--mu);font-size:.85rem;margin:12px 4px}.bc a{cursor:pointer;text-decoration:underline}.bc span{color:var(--tx);font-weight:700}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 4px 12px;color:var(--mu);font-size:.85rem;font-weight:700}
+.tb select{border:0;background:transparent;color:var(--tx);font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit}
+</style></head><body>
+<div class="top">🎁 Regalo sorpresa en compras desde S/ 100 · 🚚 Envíos a todo el Perú</div>
+<header><img src="img/logo.jpg" alt="La Despensa del Oso"></header>
+<div class="hero"><h1>Catálogo de productos</h1><p>Tienda virtual · Envíos a todo el Perú.<br>Productos veganos en un solo lugar. Arma tu pedido y envíalo por WhatsApp.</p></div>
+<div class="bar"><input id="q" type="search" placeholder="Buscar producto…"></div>
+<div class="navw"><div class="chips" id="chips"></div><div id="menu"></div></div>
+<main id="list"></main>
+<button id="fab"></button>
+<div id="sheet"><div class="box"><button class="x" id="cl">×</button><h2 style="margin-top:0">Tu pedido</h2><div id="items"></div><div class="gift" id="gift"></div><div class="tot"><span>Total</span><span id="tt"></span></div><input id="nom" placeholder="Tu nombre"><button class="wa" id="send">Enviar pedido por WhatsApp</button></div></div>
+<footer class="ft">
+<div class="ft-in">
+<div class="ft-logo"><img src="img/logo.jpg" alt="La Despensa del Oso"><p>Stock sujetos a disponibilidad</p></div>
+<div class="ft-c"><h4>CONTACTO</h4>
+<div class="soc">
+<a href="https://wa.me/51958740348" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.5z"/><path d="M9 8.5c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/></svg></a>
+<a href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+<a href="https://instagram.com/ladespensadeloso.pe" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+<a href="https://tiktok.com/@ladespensadeloso.pe" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.4 1.9 4 4.5 4.2"/></svg></a>
+<a href="https://youtube.com/@TU_CANAL" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+</div>
+<a class="ln" href="tel:+51958740348">📞 +51 958 740 348</a>
+<a class="ln" href="mailto:ladespensadeloso@gmail.com">✉️ ladespensadeloso@gmail.com</a>
+</div></div>
+<div class="ft-b">© 2026 La Despensa del Oso · Tienda virtual · Envíos a todo el Perú</div>
+</footer>
+<script>
+const WA="51958740348";const MIN=100; // WhatsApp de pedidos y monto mínimo para el regalo
+// ===== AGOTADOS: pon aquí los números de los productos sin stock =====
+const AGOTADOS=[38,39,40,41,52,69];
+const OUT=new Set(AGOTADOS);
+// ===== COMBOS: agrega aquí los tuyos: ["Nombre","Descripción",precio] =====
+const COMBOS=[
+// ["Combo Burger Día","2 hamburguesas de carne + 1 chorizo vegano",60],
+["TOFU REVUELTO",
+   "1 bloque de tofu + 1 sal negra fina de 500 g",
+   24]  
+];
+const C={z:["Combos","🎁"],
+p:["Carnes vegetales","🌱",[
+["Soya texturizada",[
+["Soya en tiras",["Pollo",31],["Res",32]],
+["Soya en trozos",["Pollo",27],["Res",28]],
+["Soya molida",["Pollo",29],["Res",30]],
+26,
+["Soya en tiras",["Pollo",23],["Res",24]],
+["Soya en trozos",["Pollo",19],["Res",20]],
+["Soya molida",["Pollo",21],["Res",22]],
+17,
+15]],
+["Carne de arvejas",[14,46,11,12]],
+["Hamburguesas y milanesas",[1,3,2,84]],
+["Embutidos",[6,7,8]],
+["Seitán",[82,83]],
+["Tofu",[85]], 
+["Albóndigas",[10,5]],
+["Nuggets",[9,4]]]],
+f:["Panadería, Despensa y Untables","🌾",[
+["Despensa",[
+["Fideos integrales",["Espinaca",34],["Kiwicha",33],["Pimiento",35]],
+38,
+16,
+37,
+50,
+49,
+51,
+52,
+66,
+69]],
+["Untables",[
+["Mermelada sin azúcar",["Fresa",71],["Arándanos",72],["Frutos Rojos",73]],
+56,57,59,58]]]],         
+b:["Bebidas vegetales","🥛",[40,41]],
+s:["Suplementos","💪",[
+["Proteína De Arverja Aislada Vegana",["Chocolate",43],["Caramelo",44]],
+45]],
+d:["Snacks y Antojos","🧁",[
+["Grageas 70% cacao 0 azucar",["Blueberries",60],["Cranberries",61],["Avellana",62],["Maní",63],["Aguaymanto",64],["Almendra",65]],   
+42,
+["Garbanzos crocantes",["Jalapeño",76],["BBQ",77],["Criollo",78],["Queso Cebolla",79]],
+["Arvejitas crocantes",["Clásicas",80],["Picantes",81]],
+53,54,70,47,48]],
+o:["Otros","🧂",[36,74,75,39]]};
+const subs=k=>{const e=C[k][2]&&C[k][2][0];return Array.isArray(e)&&Array.isArray(e[1])&&typeof e[1][0]!="string"?C[k][2]:null};
+const gid=x=>typeof x=="number"?[x]:x.slice(1).map(v=>v[1]);
+const ids=k=>subs(k)?subs(k).flatMap(s=>s[1].flatMap(gid)):(C[k][2]||[]).flatMap(gid);
+// El buscador también encuentra por marca
+const txt=x=>(typeof x=="number"?P[x-1].n+P[x-1].p+(MARCAS[x]||""):x[0]+x.slice(1).map(v=>v[0]).join("")+P[x[1][1]-1].p+(MARCAS[x[1][1]]||"")).toLowerCase();
+const SEL={};
+const gcard = g => {
+  const k = g[1][1],
+        s = SEL[k] || k,
+        p = P[s-1];
+
+  return `
+    <div class="card">
+      <div class="art">${img(p)}</div>
+
+      <div class="bd">
+        ${brand(s)}
+
+        <div class="nm">${g[0]}</div>
+
+        <div class="var">
+          ${g.slice(1).map(v=>
+            `<button class="${v[1]==s?"on":""}"
+              data-g="${k}"
+              data-v="${v[1]}">${v[0]}</button>`
+          ).join("")}
+        </div>
+
+        ${esPromo(p.i) ? `
+          <span class="promo-tag">
+            🏷️ 2 UNIDADES POR S/ 4.00
+          </span>
+        ` : ""}
+
+        <div class="pr">${p.p}</div>
+
+        <div class="row">
+          <span class="price">
+            ${p.$ ? m(p.$) : "Consultar"}
+          </span>
+          ${ctl(p)}
+        </div>
+      </div>
+    </div>
+  `;
+};
+const PR=[
+["Hamburguesa de carne","390 g",22,"a"],["Milanesa","400 g",22,"a"],["Hamburguesa de pollo","400 g",22,"a"],["Nuggets","500 g",30,"a"],["Albóndigas","500 g",30,"a"],["Salchichas veganas clásicas","500 g",22,"a"],["Salchichas veganas con finas hierbas","500 g",23,"a"],["Chorizo vegano","350 g",19.5,"a"],["Nuggets","300 g",20,"a"],["Albóndigas","300 g",20,"a"],
+["Carne de arvejas tipo nuggets","500 g",34.5,"b"],["Carne de arvejas tipo molida","500 g",34.5,"b"],["Carne de arvejas tipo nuggets","250 g",19,"b"],["Carne de arvejas tipo nuggets","Caja 100 g",9.5,"b"],
+["Carne de soya tipo Bistec","500 g",21.5,"c"],["Gluten de trigo","500 g",15,"c"],["Soya tipo filete pollo","500 g",15.5,"c"],["Soya tipo filete res","500 g",15.5,"c"],["Soya pollo trozos","500 g",14.5,"c"],["Soya res trozos","500 g",14.5,"c"],["Soya pollo molido","500 g",14.5,"c"],["Soya res molida","500 g",14.5,"c"],["Soya pollo tiras","500 g",14.5,"c"],["Soya res tiras","500 g",14.5,"c"],["Soya tipo filete pollo","Caja 100 g",6.5,"c"],["Soya tipo filete res","Caja 100 g",6.5,"c"],["Soya pollo trozos","Caja 150 g",6,"c"],["Soya res trozos","Caja 150 g",6,"c"],["Soya pollo molido","Caja 150 g",6,"c"],["Soya res molida","Caja 150 g",6,"c"],["Soya pollo tiras","Caja 150 g",6,"c"],["Soya res tiras","Caja 150 g",6,"c"],
+["Fideos integrales de kiwicha","Caja 250 g",6.5,"d"],["Fideos integrales de espinaca","Caja 250 g",6.5,"d"],["Fideos integrales de pimiento","Caja 250 g",6.5,"d"],
+["Sal negra fina","500 g",12.9,"e"],["Kañihua, harina seleccionada","200 g",9,"e"],["Harina de garbanzo","300 g",9,"e"],
+["Agar agar","Presentación a consultar",0,""],["Leche de almendras","1 litro",12.50,"b"],["Leche de avena","1 litro",10,"b"],["Alfajor argentino vegano","1 porción",6,""],["Proteína De Arverja Aislada Vegana Chocolate","Contenido 1.2 kg 35 servicios",100,"s"],["Proteína De Arverja Aislada Vegana Caramelo","Contenido 1.2 kg 35 servicios",100,"s"],["Creatina Monohidratada 200 Mesh","Contenido 500 g",120,"s"],["Carne de arvejas tipo molida","Caja 100 g",9.5,""],["Turron integral vegano Pasas e higos","250 g",12.5,""],["Turron integral vegano Arándanos y damascos","250 g",13,""],["Mix Salvax","200 g",9.5,""],["Mix Omega MAX","200 g",8.5,""],["Mix Regia","250 g",9.5,""],["Granola","270 g",5,""],
+["Paneton Integral frutos secos","900 g",25,""],["Chocoton Integral","450 g",35,""],["Carne de soya R.T.","1 kg",24.5,""],["Mantequilla de maní","Sachet 35 g",3.5,""],["Mantequilla de maní","200 g",9,""],["Mantequilla de maní","1 kg",28,""],["Mantequilla de Choco maní","170 g",12,""],["ChocoBlueberries 70% cacao 0 azúcar","21 g",5,""],["ChocoCranberries 70% cacao 0 azúcar","21 g",5,""],["ChocoAvellana 70% cacao 0 azúcar","21 g",5,""],["ChocoManí 70% cacao 0 azúcar","21 g",5,""],["ChocoAguaymanto 70% cacao 0 azúcar","21 g",5,""],["ChocoAlmendra 70% cacao 0 azúcar","21 g",5,""],
+["Granola 0 azúcar c/Proteína de Tarwi y frutos secos, sin gluten","250 g",15,""],["Pan de molde Multisemilla","655 g",8.9,""],["Mix Cranberries","200 g",12.9,""],["Polvo de cacao orgánico","250 g",17,""],["Paneton integral con arándanos y frutos secos","750 g",35,""],["Mermelada de Fresa sin azúcar","350 g",17,""],["Mermelada de Arándanos sin azúcar","350 g",17,""],["Mermelada de Frutos Rojos sin azúcar","350 g",17,""],
+["Sal negra gruesa","500 g",13.9,"e"],["Sal rosada del Himalaya fina","500 g",12.9,"e"],["Garbanzos crocantes Jalapeño","25 g",2.5,""],["Garbanzos crocantes BBQ","25 g",2.5,""],["Garbanzos crocantes Criollo","25 g",2.5,""],["Garbanzos crocantes Queso cebolla","25 g",2.5,""],["Arvejitas crocantes","25 g",2.5,""],["Arvejitas picantes","25 g",2.5,""],["Seitán tipo asado","450 g",11,""],["Seitán en chuletas (6 und)","450 g",12,""],
+["Milanesa al panko (6 und)","500 g",20,""],["Tofu fresco","900 g",13,""]
+];
+const P=PR.concat(COMBOS.map(c=>[c[0],c[1],c[2],"z"])).map((p,i)=>({i,n:p[0],p:p[1],$:p[2],c:p[3]}));
+// ===== PROMOCIÓN 2 X S/ 4.00 =====
+const PROMO_IDS = new Set([75,76,77,78,79,80]);
+
+function esPromo(i){
+  return PROMO_IDS.has(Number(i));
+}
+for(const k in C)ids(k).forEach(n=>P[n-1].c=k);
+const cart={};let cat="all",term="";
+const m=v=>"S/ "+v.toFixed(2);
+const $=id=>document.getElementById(id);
+let sub="all",ord="",menuOpen="";
+const pv=x=>{const p=typeof x=="number"?P[x-1]:P[(SEL[x[1][1]]||x[1][1])-1];return p.$||Infinity};
+const cmp=(a,b)=>{const A=pv(a),B=pv(b);if(A==B)return 0;if(A==Infinity)return 1;if(B==Infinity)return -1;return ord=="asc"?A-B:B-A};
+function nav(){$("chips").innerHTML=[["all","Todos"],...Object.entries(C).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button class="chip ${k==(menuOpen||cat)?"on":""}" data-c="${k}">${n}${k!="all"&&subs(k)?" ▾":""}</button>`).join("");
+const M=$("menu");M.className=menuOpen?"on":"";M.innerHTML=menuOpen?`<div class="mt">${C[menuOpen][0]}</div><div class="ml"><a class="all" data-mk="${menuOpen}" data-ms="all">Todas</a>${subs(menuOpen).map(s=>`<a data-mk="${menuOpen}" data-ms="${s[0]}">${s[0]}</a>`).join("")}</div>`:""}
+function ctl(p){const q=cart[p.i]||0;return q?`<div class="qty"><button data-m="${p.i}">−</button>${q}<button data-a="${p.i}">+</button></div>`:`<button class="add" data-a="${p.i}">Agregar</button>`}
+function img(p){const z=p.c=="z"?"combo-"+(p.i-PR.length+1):String(p.i+1).padStart(2,"0");return `<img src="img/${z}.jpg" alt="${p.n}" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/${z}.png'}else{this.parentNode.textContent='${C[p.c][1]}'}">`}
+const DESC = {
+  48: {
+    breve: "Salvado de trigo, linaza, chía, higo y ciruela molida."
+  },
+  49: {
+    breve: "Mix en polvo de Linaza, Ajonjolí y Sachainchi."
+  },
+  50: {
+    breve: "Mix en polvo de Soya, linaza, ajonjolí, aguaje y maca roja."
+  },
+  51: {
+    breve: "Granola ideal para acompañar bebidas vegetales, yogures y desayunos."
+  },
+53: {
+    breve: "Integral con camote, frutos secos y chispas al 70% de cacao vegano, hecho con masa madre."
+  }  
+};
+// ===== MARCAS: número del producto (posición en PR, desde 1) : "Marca" =====
+const MARCAS = {
+  1:"Herbivoro",2:"Herbivoro",3:"Herbivoro",4:"Herbivoro",5:"Herbivoro",
+  6:"Saperi Foods",7:"Saperi Foods",8:"Saperi Foods",
+  9:"Herbivoro",10:"Herbivoro",
+  11:"Hoja Verde",12:"Hoja Verde",13:"Hoja Verde",14:"Hoja Verde",15:"Hoja Verde",16:"Hoja Verde",
+  17:"Hoja Verde",18:"Hoja Verde",19:"Hoja Verde",20:"Hoja Verde",21:"Hoja Verde",22:"Hoja Verde",
+  23:"Hoja Verde",24:"Hoja Verde",25:"Hoja Verde",26:"Hoja Verde",27:"Hoja Verde",28:"Hoja Verde",
+  29:"Hoja Verde",30:"Hoja Verde",31:"Hoja Verde",32:"Hoja Verde",33:"Hoja Verde",34:"Hoja Verde",
+  35:"Hoja Verde",
+  37:"Hoja Verde",
+  38:"NutriMix",
+  43:"PM Genetix",44:"PM Genetix",45:"PM Genetix",
+  46:"Hoja Verde",
+  47:"Mana",48:"Mana",
+  49:"Hoja Verde",50:"Hoja Verde",51:"Hoja Verde",
+  52:"UNION",
+  53:"Mana",
+  54:"Calypso",
+  55:"Hoja Verde",
+  56:"Calypso",57:"Golden Frut",58:"Golden Frut",59:"Calypso",
+  60:"Calypso",61:"Calypso",62:"Calypso",63:"Calypso",64:"Calypso",65:"Calypso",66:"Calypso",67:"Calypso",
+  68:"Golden Frut",
+  69:"Calypso",
+  70:"UNION",
+  71:"Linea Zero",72:"Linea Zero",73:"Linea Zero",
+  76:"Evergreeen",77:"Evergreeen",78:"Evergreeen",79:"Evergreeen",80:"Evergreeen",81:"Evergreeen",
+  82:"Nutrinatura",83:"Nutrinatura",84:"Nutrinatura"
+};
+const brand = n => MARCAS[n] ? `<div class="brand">${MARCAS[n]}</div>` : "";
+const card = p => {
+  const d = DESC[p.i] || {};
+  return `<div class="card">
+    <div class="art">${img(p)}</div>
+    <div class="bd">
+      ${brand(p.i+1)}<div class="nm">${p.n}</div>
+      ${esPromo(p.i) ? `<span class="promo-tag">🔥 PROMOCIÓN</span>` : ""}
+      ${d.breve ? `<div class="desc">${d.breve}</div>` : ""}
+      <div class="pr">${p.p}</div>
+      <div class="row">
+        ${esPromo(p.i) ? `
+  <div class="promo-prices">
+    <span class="old-price">S/ 2.50 c/u</span>
+    <span class="promo-price">2 por S/ 4.00</span>
+  </div>
+` : `
+  <span class="price">${p.$ ? m(p.$) : "Consultar"}</span>
+`}
+        ${ctl(p)}
+      </div>
+    </div>
+  </div>`;
+}; 
+const secs=k=>k=="z"?[[null,P.filter(p=>p.c=="z").map(p=>p.i+1)]]:(subs(k)||[[null,C[k][2]||[]]]);
+const grid=L=>`<div class="grid">${L.map(x=>typeof x=="number"?card(P[x-1]):gcard(x)).join("")}</div>`;
+const av=x=>{
+  if(typeof x=="number")return OUT.has(x)?null:x;
+  const v=x.slice(1).filter(v=>!OUT.has(v[1]));   // variantes con stock
+  return v.length?[x[0],...v]:null;                // si no queda ninguna, se oculta el grupo
+};
+const filt=l=>{const L=l.map(av).filter(Boolean).filter(x=>txt(x).includes(term));if(ord)L.sort(cmp);return L};  
+const soon=k=>`<div class="soon">${C[k][1]} Muy pronto: ${k=="z"?"combos especiales para ti":"nuevos productos"}</div>`;
+function render(){let h="";
+if(cat=="all"){for(const k in C){const S=secs(k);let b="";for(const[sn,l]of S){const L=filt(l);if(L.length)b+=(sn?`<h3>${sn}</h3>`:"")+grid(L)}
+if(b)h+=`<h2>${C[k][0]}</h2>`+b;else if(!term&&S.every(s=>!s[1].length))h+=`<h2>${C[k][0]}</h2>`+soon(k)}}
+else{const S=secs(cat),nm=C[cat][0],sh=sub=="all"?S:S.filter(s=>s[0]==sub);let b="",c=0;
+for(const[sn,l]of sh){const L=filt(l);c+=L.length;if(L.length)b+=(sn&&sub=="all"?`<h3>${sn}</h3>`:"")+grid(L)}
+if(!c&&!term)b=soon(cat);
+const o=(v,n)=>`<option value="${v}"${ord==v?" selected":""}>${n}</option>`;
+h=`<div class="banner"><h1>${sub=="all"?nm:sub}</h1></div><div class="bc"><a data-bc="home">Inicio</a> › ${sub=="all"?`<span>${nm}</span>`:`<a data-bc="cat">${nm}</a> › <span>${sub}</span>`}</div><div class="tb"><span>${c} PRODUCTO${c==1?"":"S"}</span><label>ORDENAR POR <select id="ord">${o("","Relevancia")}${o("asc","Precio: de menor a mayor")}${o("desc","Precio: de mayor a menor")}</select></label></div>`+b}
+$("list").innerHTML=h||"<p style='text-align:center;color:var(--mu)'>No encontramos ese producto.</p>";fab()}
+function descuentoPromo(){
+  let unidadesPromo = 0;
+
+  for(const i in cart){
+    if(esPromo(i)){
+      unidadesPromo += cart[i];
+    }
+  }
+  // Cada pareja genera S/ 1.00 de descuento
+  return Math.floor(unidadesPromo / 2) * 1.00;
+}
+
+function tot(){
+  let n=0,t=0;
+
+  for(const i in cart){
+    n += cart[i];
+    t += cart[i] * P[i].$;
+  }
+
+  t -= descuentoPromo();
+
+  return [n,t];
+} 
+function fab(){const[n,t]=tot();const f=$("fab");f.style.display=n?"block":"none";f.textContent=`🛒 Ver pedido (${n}) · ${m(t)}`}
+function sheet(){const[n,t]=tot();const descuento = descuentoPromo();
+
+$("items").innerHTML =
+  Object.keys(cart).map(i=>
+    `<div class="li">
+      <span>${cart[i]} × ${P[i].n} <small>(${P[i].p})</small></span>
+      <b>${P[i].$?m(cart[i]*P[i].$):"Consultar"}</b>
+    </div>`
+  ).join("") +
+
+  (descuento>0 ? `
+    <div class="li">
+      <span>🏷️ Descuento por promoción 2 x S/ 4.00</span>
+      <b style="color:#d47b19">-${m(descuento)}</b>
+    </div>
+  ` : "");$("tt").textContent=m(t);const f=MIN-t;$("gift").innerHTML=f>0?`🎁 Te faltan <b>${m(f)}</b> para tu regalo sorpresa<i><b style="width:${t/MIN*100}%"></b></i>`:`🎉 ¡Ya calificas para tu regalo sorpresa!<i><b style="width:100%"></b></i>`}
+document.addEventListener("click",e=>{const t=e.target;if(menuOpen&&!(t.closest&&t.closest(".navw"))){menuOpen="";nav()}
+if(t.dataset.v){SEL[t.dataset.g]=+t.dataset.v;render()}
+else if(t.dataset.c){const k=t.dataset.c;if(k!="all"&&subs(k))menuOpen=menuOpen==k?"":k;else{cat=k;sub="all";ord="";menuOpen=""}nav();render()}
+else if(t.dataset.ms){cat=t.dataset.mk;sub=t.dataset.ms;ord="";menuOpen="";nav();render();$("list").scrollIntoView&&$("list").scrollIntoView({behavior:"smooth"})}
+else if(t.dataset.bc){cat=t.dataset.bc=="home"?"all":cat;sub="all";ord="";nav();render();$("list").scrollIntoView&&$("list").scrollIntoView({behavior:"smooth"})}
+else if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;render();if($("sheet").classList.contains("on"))sheet()}
+else if(t.dataset.m){const i=t.dataset.m;if(--cart[i]<=0)delete cart[i];render();if(!tot()[0])$("sheet").classList.remove("on");else sheet()}
+else if(t.id=="fab"){sheet();$("sheet").classList.add("on")}
+else if(t.id=="cl"||t.id=="sheet")$("sheet").classList.remove("on")});
+$("q").oninput=e=>{term=e.target.value.toLowerCase();if(term){cat="all";sub="all";ord="";menuOpen=""}nav();render()};
+document.addEventListener("change",e=>{if(e.target.id=="ord"){ord=e.target.value;render()}});
+$("send").onclick=()=>{const[n,t]=tot();let s=`Hola La Despensa del Oso 🐻🌱, quiero hacer este pedido${$("nom").value?" (a nombre de "+$("nom").value+")":""}:\n\n`;
+for(const i in cart){
+  s+=`• ${cart[i]} × ${P[i].n} (${P[i].p}) – ${m(cart[i]*P[i].$)}\n`;
+}
+
+const descuento = descuentoPromo();
+
+if(descuento>0){
+  s+=`\n🏷️ Promoción 2 x S/ 4.00: -${m(descuento)}\n`;
+}
+
+s+=`\nTotal: ${m(t)}`+
+(t>=MIN?"\n🎁 Califico para el regalo sorpresa":"");
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(s),"_blank")};
+nav();render();
+</script></body></html>
