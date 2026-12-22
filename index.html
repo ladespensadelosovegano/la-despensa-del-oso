@@ -141,6 +141,7 @@ h3{margin:16px 4px 8px;font-size:1rem;color:var(--g2)}.chips:empty{display:none}
 <label for="fullOption">2. Elige una opción</label><select id="fullOption"><option value="Hamburguesa de carne (390 g)">Hamburguesa de carne (390 g)</option><option value="Milanesa (400 g)">Milanesa (400 g)</option><option value="Hamburguesa de pollo (400 g)">Hamburguesa de pollo (400 g)</option></select>
 <label>3. Elige una opción</label><div class="combo-fixed">✓ Seitán tipo asado · 500 g</div>
 <div class="combo-total"><span>Precio del combo</span><span>S/ 54.90</span></div><div class="combo-actions"><button class="combo-cancel" id="comboCancel">Cancelar</button><button class="combo-add" id="addFullCombo">Agregar combo al pedido</button></div></div></div>
+<div class="combo-modal" id="burgerModal"><div class="combo-panel"><button class="x" id="burgerClose">×</button><div style="font-size:.75rem;color:var(--mu)">PERSONALIZA TU COMBO</div><h2 style="margin:4px 0 6px">COMBO BURGER (4 porciones)</h2><p style="font-size:.85rem;color:var(--mu);margin:0">Elige una hamburguesa. Incluye chorizo vegano de 350 g.</p><label for="burgerOption">1. Elige tu hamburguesa</label><select id="burgerOption"><option value="Hamburguesa de carne (390 g)">Hamburguesa de carne (390 g)</option><option value="Hamburguesa de pollo (400 g)">Hamburguesa de pollo (400 g)</option></select><div class="combo-fixed">✓ Chorizo vegano · 350 g</div><div class="combo-price"><span>Precio del combo</span><span>S/ 40.00</span></div><div class="combo-actions"><button class="combo-cancel" id="burgerCancel">Cancelar</button><button class="combo-add" id="addBurgerCombo">Agregar combo al pedido</button></div></div></div>
 <footer class="ft">
 <div class="ft-in">
 <div class="ft-logo"><img src="img/logo.jpg" alt="La Despensa del Oso"><p>Stock sujetos a disponibilidad</p></div>
@@ -168,7 +169,8 @@ const COMBOS=[
 ["TOFU REVUELTO",
    "1 bloque de tofu + 1 sal negra fina de 500 g",
    24],
-["COMBO FULL PROTEÍNA", "Seitán tipo asado (450 g) + 1 kg de Carne de Soya + 1 Hamburguesa o Milanesa a elección", 54.90]
+["COMBO FULL PROTEÍNA", "Seitán tipo asado (450 g) + 1 kg de Carne de Soya + 1 Hamburguesa o Milanesa a elección", 54.90],
+["COMBO BURGER (4 porciones)", "1 Hamburguesa a elección + Chorizo vegano (350 g)", 40]
 ];
 const C={z:["Combos","🎁"],
 p:["Carnes vegetales","🌱",[
@@ -281,7 +283,7 @@ function esPromo(i){
   return PROMO_IDS.has(Number(i));
 }
 for(const k in C)ids(k).forEach(n=>P[n-1].c=k);
-const cart={};const fullCombos={};let cat="all",term="";
+const cart={};const fullCombos={};const burgerCombos={};let cat="all",term="";
 const m=v=>"S/ "+v.toFixed(2);
 const $=id=>document.getElementById(id);
 let sub="all",ord="",menuOpen="";
@@ -403,12 +405,15 @@ function tot(){
     t += fullCombos[key].qty * 54.90;
   }
 
+  for(const key in burgerCombos){n+=burgerCombos[key].qty;t+=burgerCombos[key].qty*40;}
   t -= descuentoPromo();
 
   return [n,t];
 } 
 function fab(){const[n,t]=tot();const f=$("fab");f.style.display=n?"block":"none";f.textContent=`🛒 Ver pedido (${n}) · ${m(t)}`}
-function sheet(){const[n,t]=tot();const descuento = descuentoPromo();
+function sheet(){const[n,t]=tot();for(const key in burgerCombos){const c=burgerCombos[key];s+=`• ${c.qty} × COMBO BURGER (4 porciones) – ${m(c.qty*40)}\n   - ${c.option}\n   - Chorizo vegano (350 g)\n`;}
+
+const descuento = descuentoPromo();
 
 $("items").innerHTML =
   Object.keys(cart).map(i=>
@@ -421,6 +426,7 @@ $("items").innerHTML =
     const c=fullCombos[key];
     return `<div class="li"><span>${c.qty} × COMBO FULL PROTEÍNA <small>(Soya tipo ${c.type}, ${c.presentation.toLowerCase()} · ${c.option} · Seitán tipo asado 500 g)</small><br><button data-cmminus="${key}">−</button> <button data-cmplus="${key}">+</button></span><b>${m(c.qty*54.90)}</b></div>`;
   }).join("") +
+  Object.keys(burgerCombos).map(key=>{const c=burgerCombos[key];return `<div class="li"><span>${c.qty} × COMBO BURGER (4 porciones) <small>(${c.option} · Chorizo vegano 350 g)</small><br><button data-bmminus="${key}">−</button> <button data-bmplus="${key}">+</button></span><b>${m(c.qty*40)}</b></div>`;}).join("") +
 
   (descuento>0 ? `
     <div class="li">
@@ -433,15 +439,20 @@ if(t.dataset.v){SEL[t.dataset.g]=+t.dataset.v;render()}
 else if(t.dataset.c){const k=t.dataset.c;if(k!="all"&&subs(k))menuOpen=menuOpen==k?"":k;else{cat=k;sub="all";ord="";menuOpen=""}nav();render()}
 else if(t.dataset.ms){cat=t.dataset.mk;sub=t.dataset.ms;ord="";menuOpen="";nav();render();$("list").scrollIntoView&&$("list").scrollIntoView({behavior:"smooth"})}
 else if(t.dataset.bc){cat=t.dataset.bc=="home"?"all":cat;sub="all";ord="";nav();render();$("list").scrollIntoView&&$("list").scrollIntoView({behavior:"smooth"})}
-else if(t.dataset.a){const idx=+t.dataset.a;if(P[idx].n==="COMBO FULL PROTEÍNA"){$("comboModal").classList.add("on")}else{cart[idx]=(cart[idx]||0)+1;render();if($("sheet").classList.contains("on"))sheet()}}
+else if(t.dataset.a){const idx=+t.dataset.a;if(P[idx].n==="COMBO FULL PROTEÍNA"){$("comboModal").classList.add("on")}else if(P[idx].n==="COMBO BURGER (4 porciones)"){$("burgerModal").classList.add("on")}else{cart[idx]=(cart[idx]||0)+1;render();if($("sheet").classList.contains("on"))sheet()}}
 else if(t.dataset.m){const i=t.dataset.m;if(--cart[i]<=0)delete cart[i];render();if(!tot()[0])$("sheet").classList.remove("on");else sheet()}
 else if(t.dataset.cmplus){fullCombos[t.dataset.cmplus].qty++;sheet();fab()}
 else if(t.dataset.cmminus){const key=t.dataset.cmminus;if(--fullCombos[key].qty<=0)delete fullCombos[key];render();if(!tot()[0])$("sheet").classList.remove("on");else sheet()}
+else if(t.dataset.bmplus){burgerCombos[t.dataset.bmplus].qty++;sheet();fab()}
+else if(t.dataset.bmminus){const key=t.dataset.bmminus;if(--burgerCombos[key].qty<=0)delete burgerCombos[key];render();if(!tot()[0])$("sheet").classList.remove("on");else sheet()}
 else if(t.id=="fab"){sheet();$("sheet").classList.add("on")}
 else if(t.id=="cl"||t.id=="sheet")$("sheet").classList.remove("on")});
 $("comboClose").onclick=$("comboCancel").onclick=()=>$("comboModal").classList.remove("on");
 $("comboModal").addEventListener("click",e=>{if(e.target.id==="comboModal")$("comboModal").classList.remove("on")});
 $("addFullCombo").onclick=()=>{const config={type:$("fullSoyaType").value,presentation:$("fullSoya").value,option:$("fullOption").value};const key=[config.type,config.presentation,config.option].join("|");if(!fullCombos[key])fullCombos[key]={...config,qty:0};fullCombos[key].qty++;$("comboModal").classList.remove("on");render();fab();if($("sheet").classList.contains("on"))sheet()};
+$("burgerClose").onclick=$("burgerCancel").onclick=()=>$("burgerModal").classList.remove("on");
+$("burgerModal").addEventListener("click",e=>{if(e.target.id==="burgerModal")$("burgerModal").classList.remove("on")});
+$("addBurgerCombo").onclick=()=>{const config={option:$("burgerOption").value};const key=config.option;if(!burgerCombos[key])burgerCombos[key]={...config,qty:0};burgerCombos[key].qty++;$("burgerModal").classList.remove("on");render();fab();if($("sheet").classList.contains("on"))sheet()};
 $("q").oninput=e=>{term=e.target.value.toLowerCase();if(term){cat="all";sub="all";ord="";menuOpen=""}nav();render()};
 document.addEventListener("change",e=>{if(e.target.id=="ord"){ord=e.target.value;render()}});
 $("send").onclick=()=>{const[n,t]=tot();let s=`Hola La Despensa del Oso 🐻🌱, quiero hacer este pedido${$("nom").value?" (a nombre de "+$("nom").value+")":""}:\n\n`;
